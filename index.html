@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    <!-- 华为 WebView 优化 -->
+    <meta name="x5-page-mode" content="app">
+    <meta name="x5-orientation" content="portrait">
+    <meta name="x5-fullscreen" content="true">
+    <title>坦克大战</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: 'Press Start 2P', 'Courier New', monospace;
+            touch-action: none;
+        }
+        
+        #gameContainer {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        #gameCanvas {
+            border: 3px solid #333;
+            background: #000;
+        }
+        
+        #ui {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            color: #fff;
+            font-size: 14px;
+            background: #222;
+        }
+        
+        #startScreen, #gameOverScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.9);
+            color: #fff;
+            z-index: 10;
+        }
+        
+        #startScreen h1, #gameOverScreen h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #f00;
+            text-shadow: 2px 2px #fff;
+        }
+        
+        #startScreen p, #gameOverScreen p {
+            margin: 10px 0;
+            font-size: 14px;
+        }
+        
+        .btn {
+            margin-top: 20px;
+            padding: 15px 40px;
+            font-size: 18px;
+            background: #f00;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        
+        .btn:active {
+            background: #fff;
+            color: #f00;
+        }
+        
+        /* 移动端控制按钮 */
+        #mobileControls {
+            display: none;
+            width: 100%;
+            padding: 20px;
+            justify-content: space-between;
+        }
+        
+        .dpad {
+            display: grid;
+            grid-template-columns: repeat(3, 60px);
+            grid-template-rows: repeat(3, 60px);
+            gap: 5px;
+        }
+        
+        .dpad button {
+            width: 60px;
+            height: 60px;
+            background: #333;
+            border: 2px solid #666;
+            color: #fff;
+            font-size: 24px;
+            border-radius: 10px;
+        }
+        
+        .dpad button:active {
+            background: #f00;
+        }
+        
+        .dpad .empty {
+            visibility: hidden;
+        }
+        
+        .actionBtn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .actionBtn button {
+            width: 80px;
+            height: 80px;
+            background: #f00;
+            border: 3px solid #fff;
+            color: #fff;
+            font-size: 16px;
+            border-radius: 50%;
+            font-family: inherit;
+        }
+        
+        .actionBtn button:active {
+            background: #fff;
+            color: #f00;
+        }
+        
+        @media (max-width: 768px) {
+            #mobileControls {
+                display: flex;
+            }
+            
+            #gameCanvas {
+                max-width: 100%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <div id="ui">
+            <span id="score">分数：0</span>
+            <span id="lives">生命：3</span>
+            <span id="level">关卡：1</span>
+            <span id="enemies">敌人：0</span>
+        </div>
+        
+        <canvas id="gameCanvas" width="520" height="520"></canvas>
+        
+        <div id="mobileControls">
+            <div class="dpad">
+                <div class="empty"></div>
+                <button id="btnUp">▲</button>
+                <div class="empty"></div>
+                <button id="btnLeft">◀</button>
+                <div class="empty"></div>
+                <button id="btnRight">▶</button>
+                <div class="empty"></div>
+                <button id="btnDown">▼</button>
+                <div class="empty"></div>
+            </div>
+            <div class="actionBtn">
+                <button id="btnFire">开火</button>
+            </div>
+        </div>
+        
+        <div id="startScreen">
+            <h1>🎮 坦克大战</h1>
+            <p>方向键 / WASD 移动</p>
+            <p>空格键 / J 射击</p>
+            <p>保护基地，消灭所有敌人！</p>
+            <button class="btn" id="startBtn">开始游戏</button>
+        </div>
+        
+        <div id="gameOverScreen" style="display: none;">
+            <h1>游戏结束</h1>
+            <p id="finalScore">最终分数：0</p>
+            <button class="btn" id="restartBtn">重新开始</button>
+        </div>
+    </div>
+    
+    <script src="js/game.js"></script>
+</body>
+</html>
